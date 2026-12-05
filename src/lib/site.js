@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: 'Nessy',
-  url: 'https://nessy.org',
+  url: 'https://nessey.org',
   kicker: 'An AI research lab',
   tagline: 'Proof for things people only believe',
   headline: ['We go', 'and look.'],

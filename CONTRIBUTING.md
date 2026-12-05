@@ -1,4 +1,4 @@
-# How to publish on nessy.org
+# How to publish on nessey.org
 
 This repository is public. Anyone can read a pull request or a branch before it is merged. Open a pull request only when the piece is ready to be public. Keep early drafts, and work under review, out of the repository until then.
 
@@ -7,7 +7,7 @@ Use your own coding agent. [AGENTS.md](AGENTS.md) tells it how to publish on thi
 ## A post
 
 1. Open this repository in your agent.
-2. Give it your draft, your images and the authors. For example, "Publish this as a post on nessy.org" with the draft attached.
+2. Give it your draft, your images and the authors. For example, "Publish this as a post on nessey.org" with the draft attached.
 3. Read what it wrote and answer its questions.
 4. Let it open a pull request.
 5. Another lab member reviews and merges it. The merge publishes it.

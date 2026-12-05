@@ -1,6 +1,6 @@
-# Publishing on nessy.org with your agent
+# Publishing on nessey.org with your agent
 
-This file is for the coding agent a lab member uses (Claude Code, Codex, Cursor or any other). It says how to turn what the member gives you into a published post, research item or profile on nessy.org.
+This file is for the coding agent a lab member uses (Claude Code, Codex, Cursor or any other). It says how to turn what the member gives you into a published post, research item or profile on nessey.org.
 
 The member owns the ideas, the claims and the wording. You handle the form. Follow every rule below.
 

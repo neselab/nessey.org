@@ -1,4 +1,4 @@
-# nessy.org
+# nessey.org
 
 The website of the Nessy lab.
 
