@@ -1,0 +1,72 @@
+/* Owned by the site lane. Site-wide feel: page turns, ink rules, painted underlines, grain, focus. */
+
+:root{
+  --wash-y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23F5C63F' d='M3 9C20 5 60 4 100 5S180 3 196 7C199 9 199 14 194 15C160 17 120 15 90 16S25 18 6 16C1 15 0 11 3 9Z'/%3E%3Cpath fill='%23ECB42A' opacity='.6' d='M9 13C50 11 120 13 191 11L190 14C130 16 60 14 10 16Z'/%3E%3Cpath fill='%23FFF1BE' opacity='.5' d='M16 8C60 6 130 7 184 7L183 9C130 9 60 9 16 10Z'/%3E%3C/svg%3E");
+  --wash-t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23FBE3A1' d='M3 9C20 5 60 4 100 5S180 3 196 7C199 9 199 14 194 15C160 17 120 15 90 16S25 18 6 16C1 15 0 11 3 9Z'/%3E%3Cpath fill='%23F5C63F' opacity='.55' d='M9 13C50 11 120 13 191 11L190 14C130 16 60 14 10 16Z'/%3E%3C/svg%3E");
+  --ink-ease:cubic-bezier(.4,.1,.2,1);
+}
+html{background:var(--paper)}
+
+/* Between pages: the new page fades in over the old one. */
+::view-transition-old(root){animation:nessy-hold .62s linear both}
+::view-transition-new(root){animation:nessy-in .62s cubic-bezier(.33,0,.2,1) both;mix-blend-mode:normal}
+@keyframes nessy-hold{from{opacity:1}to{opacity:1}}
+@keyframes nessy-in{from{opacity:0}to{opacity:1}}
+
+/* Selection */
+::selection{background:rgba(245,198,63,.5);color:inherit}
+.foot ::selection{background:rgba(245,198,63,.92);color:var(--ink)}
+
+/* Focus: a clear ink-blue line inside a soft yellow wash. */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;
+  border-radius:2px 5px 3px 6px/5px 2px 6px 3px;
+  box-shadow:0 0 0 7px rgba(245,198,63,.38);
+}
+.foot a:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 7px rgba(245,198,63,.3)}
+
+/* Nav links: a painted wash sweeps in under the word. */
+.strip ul a,.foot ul a{position:relative;isolation:isolate}
+.strip ul a::after,.foot ul a::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  background:var(--wash-y) center/100% 100% no-repeat;
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .55s cubic-bezier(.3,.6,.3,1);
+}
+.strip ul a::after{left:-.22em;right:-.22em;bottom:-.08em;height:.62em}
+.foot ul a::after{background-image:var(--wash-t);left:-.1em;right:-.1em;bottom:-.42em;height:.36em}
+.strip ul a:hover::after,.strip ul a:focus-visible::after,
+.foot ul a:hover::after,.foot ul a:focus-visible::after,
+.strip ul a[aria-current]::after,.foot ul a[aria-current]::after{transform:scaleX(1)}
+.strip a[aria-current]{border-bottom-color:transparent}
+
+/* "More →" arrow nudges right. */
+.more .more-arr{display:inline-block;transition:transform .5s cubic-bezier(.3,.6,.3,1)}
+.more:hover .more-arr,.more:focus-visible .more-arr{transform:translateX(.28em)}
+
+/* Ink rules draw in from the left when scrolled into view. Only with the ink-js class. */
+.ink-js .sec-head{position:relative;border-bottom-color:transparent}
+.ink-js .sec-head::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-top:2px solid var(--ink);pointer-events:none}
+.ink-js .mast .rule{position:relative;border-top-color:transparent;border-bottom-color:transparent}
+.ink-js .mast .rule::before,.ink-js .mast .rule::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.ink-js .mast .rule::before{top:-4px;border-top:4px double var(--ink)}
+.ink-js .mast .rule::after{bottom:-1px;border-top:1px solid var(--ink)}
+.ink-js .sec-head::after,.ink-js .mast .rule::before,.ink-js .mast .rule::after{
+  transform-origin:left center;transition:transform 1.25s var(--ink-ease);
+}
+.ink-js .mast .rule::after{transition-delay:.2s}
+.ink-js .sec-head:not([data-ink="drawn"])::after,
+.ink-js .mast .rule:not([data-ink="drawn"])::before,
+.ink-js .mast .rule:not([data-ink="drawn"])::after{transform:scaleX(0)}
+
+/* Paper grain over the whole page. Static, very faint. */
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1 -.32'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px repeat;
+}
+
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .strip ul a::after,.foot ul a::after,.more .more-arr{transition:none}
+  .ink-js .sec-head::after,.ink-js .mast .rule::before,.ink-js .mast .rule::after{transition:none;transform:none!important}
+}

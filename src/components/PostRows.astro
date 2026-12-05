@@ -1,0 +1,16 @@
+---
+import { TOPICS, shortDate } from '../lib/site.js';
+const { posts, level = 'h3', compact = false } = Astro.props;
+const H = level;
+---
+<div class={compact ? 'rows compact' : 'rows'}>
+  {posts.length === 0 && <p class="empty">Nothing published yet.</p>}
+  {posts.map((post) => (
+    <a class="row" href={`/writing/${post.id}/`} data-topic={post.data.topic} style={`--tc:${TOPICS[post.data.topic].color}`}>
+      <span class="lab d">{shortDate(post.data.date)}</span>
+      <H class="bt">{post.data.title}</H>
+      <span class="dots"></span>
+      <span class="lab c" style={`color:${TOPICS[post.data.topic].color}`}>{TOPICS[post.data.topic].name}</span>
+    </a>
+  ))}
+</div>

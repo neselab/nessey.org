@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { pond } from '../lib/art.js';
+---
+<Base title="Not found">
+  <div class="wrap page lost">
+    <Fragment set:html={pond()} />
+    <h1 class="bt big">It went under.</h1>
+    <a class="more" href="/">Back to the surface →</a>
+  </div>
+</Base>

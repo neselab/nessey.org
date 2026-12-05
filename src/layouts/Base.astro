@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import '../styles/live/site.css';
+import '../styles/live/cover.css';
+import '../styles/live/footer.css';
+import '../styles/live/cards.css';
+import '../styles/live/post.css';
+import '../styles/live/issue.css';
+import { SITE, NAV } from '../lib/site.js';
+import { defs, mark, footerWater } from '../lib/art.js';
+import { ClientRouter } from 'astro:transitions';
+import Turn from '../components/issue/Turn.astro';
+import { issuePages, issueInfo, pageAt, folio } from '../lib/issue.js';
+
+const { title, description = SITE.about, home = false, issue = '', issueDate = '' } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.kicker}`;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const pages = await issuePages();
+const at = pageAt(pages, path);
+const info = await issueInfo();
+const folioBtn = `<button type="button" class="folio lab" data-open-contents aria-haspopup="dialog"><span class="fo-stack" aria-hidden="true"><i></i><i></i><i></i></span>${at.here ? `Page ${folio(at.here.n)}<span class="fo-of"> of ${folio(pages.length)}</span>` : 'Contents'}</button>`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="preload" href="/fonts/Basteleur-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Basteleur-Moonlight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/EBGaramond-normal-400_800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml">
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<ClientRouter />
+<script is:inline>try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ink-js')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Fragment set:html={defs()} />
+
+{home ? (
+  <header>
+    <div class="wrap strip">
+      <span class="lab kicker">{SITE.kicker}</span>
+      <div class="strip-r"><nav aria-label="Main"><ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav><Fragment set:html={folioBtn} /></div>
+    </div>
+    <div class="wrap mast">
+      <div class="lock"><Fragment set:html={mark()} /><h1>{SITE.name}</h1></div>
+      <div class="rule"><span class="lab">{issue}</span><i>{SITE.tagline}</i><span class="lab">{issueDate}</span></div>
+    </div>
+  </header>
+) : (
+  <header class="inner-head">
+    <div class="wrap strip">
+      <a class="home" href="/" aria-label="Nessy home"><Fragment set:html={mark()} /><span>{SITE.name}</span></a>
+      <div class="strip-r"><nav aria-label="Main"><ul>{NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul></nav><Fragment set:html={folioBtn} /></div>
+    </div>
+  </header>
+)}
+
+<main id="main"><slot /></main>
+
+<footer class="foot">
+  <Fragment set:html={footerWater()} />
+  <div class="in"><div class="wrap">
+    <b>{SITE.name}</b>
+    <ul>
+      <li><a href="/research/" aria-current={path.startsWith('/research/') ? 'page' : undefined}>Research</a></li>
+      <li><a href="/writing/" aria-current={path.startsWith('/writing/') ? 'page' : undefined}>Writing</a></li>
+      <li><a href="/people/" aria-current={path.startsWith('/people/') ? 'page' : undefined}>People</a></li>
+      <li><a href={SITE.github}>GitHub</a></li>
+      <li><a href="/rss.xml" data-astro-reload>RSS</a></li>
+    </ul>
+  </div></div>
+</footer>
+<Turn pages={pages} at={at} issue={info.issue} issueDate={info.issueDate} />
+<script>
+  import '../scripts/site.js';
+  import '../scripts/cover.js';
+  import '../scripts/footer.js';
+  import '../scripts/cards.js';
+  import '../scripts/post.js';
+  import '../scripts/issue.js';
+</script>
+</body>
+</html>

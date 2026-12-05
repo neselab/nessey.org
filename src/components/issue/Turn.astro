@@ -1,0 +1,45 @@
+---
+// Page corners (turn to the previous or next page) and the contents sheet stack.
+import { folio } from '../../lib/issue.js';
+const { pages, at, issue = '', issueDate = '' } = Astro.props;
+const { i, prev, next } = at;
+const cur = Math.max(i, 0);
+// A small, fixed tilt per sheet so the stack looks laid by hand.
+const tilt = (k) => [-1.6, 1.1, -0.6, 1.8, -1.2, 0.7, -1.9, 1.4, -0.4, 1.0][k % 10];
+const humps = 'M10 34C14 21 25 19 31 34ZM40 34C43 25 51 24 55 34ZM63 34C65 28 71 27 73 34ZM80 34C80 22 84 10 92 9C97 9 99 12 98 14C93 14 89 18 89 34Z';
+---
+{prev && (
+  <a class="corner prev" href={prev.href} rel="prev" aria-label={`Previous page, ${prev.title}`} style={`--pc:${prev.color}`}>
+    <span class="cn-fold" aria-hidden="true"><span class="cn-peek"></span><span class="cn-flap"><i></i></span></span>
+    <span class="cn-tag" aria-hidden="true"><b class="lab">{folio(prev.n)}</b><span class="bt">{prev.title}</span></span>
+  </a>
+)}
+{next && (
+  <a class="corner next" href={next.href} rel="next" aria-label={`Next page, ${next.title}`} style={`--pc:${next.color}`}>
+    <span class="cn-fold" aria-hidden="true"><span class="cn-peek"></span><span class="cn-flap"><i></i></span></span>
+    <span class="cn-tag" aria-hidden="true"><b class="lab">{folio(next.n)}</b><span class="bt">{next.title}</span></span>
+  </a>
+)}
+
+<dialog class="contents" aria-label="In this issue" data-contents>
+  <div class="wrap ct-head">
+    <h2 class="bt">In this issue</h2>
+    <span class="lab ct-no">{issue}{issue && issueDate && ' · '}{issueDate}</span>
+    <form method="dialog"><button class="lab ct-close" aria-label="Close">Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <ol class="sheets" data-sheets>
+    {pages.map((p, k) => (
+      <li class={k === i ? 'sheet here' : 'sheet'} data-kind={p.kind} style={`--pc:${p.color};--r:${tilt(k)}deg;--off:${cur - k};--d:${Math.min(Math.abs(cur - k), 12)}`}>
+        <a href={p.href} aria-current={k === i ? 'page' : undefined}>
+          <span class="sh-band"></span>
+          <span class="sh-mast">Nessy</span>
+          <span class="lab sh-sec">{p.section}{p.date && ` · ${p.date}`}</span>
+          <span class="bt sh-title">{p.title}</span>
+          <span class="sh-art"><svg viewBox="0 0 120 40" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d={humps} /></svg></span>
+          <span class="sh-text"></span>
+          <span class="lab sh-n">{folio(p.n)}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</dialog>

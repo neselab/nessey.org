@@ -1,0 +1,23 @@
+---
+// Reading progress: a painted waterline under the header with a small Nessy silhouette that swims along it.
+import { BUST_C, H1C, H2C, TC } from '../../lib/art/core.js';
+
+const W = 2400;
+const wave = 'M0 6q15 -2.4 30 0' + 't30 0'.repeat(W / 30 - 1);
+---
+<div class="wl" data-waterline aria-hidden="true">
+  <svg class="wl-base" viewBox={`0 0 ${W} 12`} preserveAspectRatio="xMinYMid slice" focusable="false">
+    <path d={wave} fill="none" stroke="#1B1A19" stroke-opacity=".28" stroke-width="1.3" stroke-linecap="round" filter="url(#ink-s)" />
+  </svg>
+  <div class="wl-read"><div class="wl-read-in">
+    <svg viewBox={`0 0 ${W} 12`} preserveAspectRatio="xMinYMid slice" focusable="false">
+      <path d={wave} fill="none" stroke="#2552B8" stroke-opacity=".3" stroke-width="6" stroke-linecap="round" filter="url(#disp-s)" />
+      <path d={wave} fill="none" stroke="#2552B8" stroke-width="2.2" stroke-linecap="round" filter="url(#ink-s)" />
+    </svg>
+  </div></div>
+  <div class="wl-swim"><div class="wl-bob">
+    <svg viewBox="8 18 284 124" focusable="false">
+      <g transform="translate(300 0) scale(-1 1)" fill="#1F8A57" filter="url(#disp-s)"><path d={`${BUST_C}${H1C}${H2C}${TC}`} /></g>
+    </svg>
+  </div></div>
+</div>

@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostRows from '../../components/PostRows.astro';
+import { AREAS, AREA_TOPICS, sortPosts } from '../../lib/site.js';
+import { tile } from '../../lib/art.js';
+
+const work = sortPosts(await getCollection('research', (w) => !w.data.draft));
+const posts = sortPosts(await getCollection('writing', (p) => !p.data.draft));
+const two = (n) => String(n).padStart(2, '0');
+---
+<Base title="Research" description="What the Nessy lab works on.">
+  <div class="wrap page">
+    <h1 class="bt big">Research</h1>
+    <div class="cols3">
+      {AREAS.map((a, i) => {
+        const items = work.filter((w) => w.data.area === a.id);
+        const notes = posts.filter((p) => AREA_TOPICS[a.id].includes(p.data.topic));
+        return (
+          <section class="area" id={a.id}>
+            <Fragment set:html={tile(a.art)} />
+            <span class="lab" style={`color:${a.color}`}>Area {two(i + 1)}</span>
+            <h2 class="bt">{a.name}</h2>
+            <p class="line">{a.line}</p>
+            {items.map((w) => (
+              <div class="work">
+                <h3 class="bt">{w.data.title}</h3>
+                <p class="by">{w.data.authors.join(', ')}{w.data.venue && ` · ${w.data.venue}`} · {w.data.date.getUTCFullYear()}</p>
+                <p>{w.data.summary}</p>
+                {(w.data.paper || w.data.code) && (
+                  <p class="links">
+                    {w.data.paper && <a href={w.data.paper}>Paper</a>}
+                    {w.data.code && <a href={w.data.code}>Code</a>}
+                  </p>
+                )}
+              </div>
+            ))}
+            {notes.length > 0 && <PostRows posts={notes} compact />}
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCards from '../../components/PostCards.astro';
+import { TOPICS, sortPosts } from '../../lib/site.js';
+import { pond } from '../../lib/art.js';
+
+const posts = sortPosts(await getCollection('writing', (p) => !p.data.draft));
+const used = Object.keys(TOPICS).filter((t) => posts.some((p) => p.data.topic === t));
+---
+<Base title="Writing" description="Notes from the Nessy lab.">
+  <div class="wrap page">
+    <div class="page-head"><h1 class="bt big">Writing</h1><Fragment set:html={pond()} /></div>
+    {used.length > 1 && (
+      <div class="chips" role="group" aria-label="Filter by topic" data-chips>
+        <button type="button" class="lab chip" aria-controls="posts" data-topic="" aria-pressed="true" style="--tc:var(--yellow);--on:var(--ink)">All</button>
+        {used.map((t) => (
+          <button type="button" class="lab chip" aria-controls="posts" data-topic={t} aria-pressed="false" style={`--tc:${TOPICS[t].color}`}>{TOPICS[t].name}</button>
+        ))}
+      </div>
+    )}
+    <PostCards posts={posts} columns={3} level="h2" id="posts" />
+  </div>
+</Base>

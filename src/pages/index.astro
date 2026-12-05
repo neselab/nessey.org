@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCards from '../components/PostCards.astro';
+import AreaMinis from '../components/AreaMinis.astro';
+import { SITE, sortPosts, monthYear } from '../lib/site.js';
+import { cover } from '../lib/art.js';
+
+const posts = sortPosts(await getCollection('writing', (p) => !p.data.draft));
+const latest = posts[0];
+const two = (n) => String(n).padStart(2, '0');
+const issue = latest ? `No. ${two(latest.data.note ?? posts.length)}` : '';
+const issueDate = latest ? monthYear(latest.data.date) : '';
+---
+<Base home issue={issue} issueDate={issueDate}>
+  <div class="wrap hero">
+    <section class="lead">
+      <h2 class="bt">{SITE.headline[0]}<br>{SITE.headline[1]}</h2>
+      <p>{SITE.about}</p>
+      <a class="more" href="/about/">About the lab →</a>
+    </section>
+    <figure>
+      <Fragment set:html={cover()} />
+      <figcaption class="cap">{SITE.caption}</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap front">
+    <section>
+      <div class="sec-head"><h2 class="bt">Writing</h2><a class="more" href="/writing/">All posts →</a></div>
+      <PostCards posts={posts.slice(0, 6)} columns={2} />
+    </section>
+    <section>
+      <div class="sec-head"><h2 class="bt">Research</h2><a class="more" href="/research/">All research →</a></div>
+      <AreaMinis />
+    </section>
+  </div>
+</Base>

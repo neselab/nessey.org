@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import AreaMinis from '../components/AreaMinis.astro';
+import { SITE } from '../lib/site.js';
+---
+<Base title="About">
+  <div class="wrap page">
+    <h1 class="bt big">About</h1>
+    <div class="front flat">
+      <section>
+        <p class="lede">{SITE.about}</p>
+        <a class="more" href="/people/">Meet the people →</a>
+      </section>
+      <section>
+        <div class="sec-head"><h2 class="bt">Research</h2><a class="more" href="/research/">All research →</a></div>
+        <AreaMinis />
+      </section>
+    </div>
+  </div>
+</Base>

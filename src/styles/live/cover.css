@@ -1,0 +1,29 @@
+/* Owned by the cover lane. The home cover painting: Nessy dive, ripple ring, focus ring.
+   The slow loops (clouds, birds, reeds, boat, bob, shimmer, parallax) run in src/scripts/cover.js. */
+
+.cover-art .cv-nessy{outline:none;-webkit-tap-highlight-color:transparent}
+.cover-art .cv-nessy[role="button"]{cursor:pointer}
+.cover-art .cv-focus{opacity:0;transition:opacity .2s ease}
+.cover-art .cv-nessy:focus-visible .cv-focus{opacity:1}
+
+/* Dive: each part sinks in turn (--sd), then rises in turn (--rd). Units are Nessy logo units. */
+.cover-art .cv-sink{transition:transform 1.8s cubic-bezier(.22,.61,.36,1) var(--rd,0s)}
+.cover-art .is-under .cv-sink{transform:translate(-6px,var(--sink,60px));transition:transform 1.4s cubic-bezier(.5,.05,.7,.7) var(--sd,0s)}
+.cover-art .is-low .cv-sink{transform:translate(6px,var(--sink,60px));transition:none}
+.cover-art .cv-fade{transition:opacity 1.2s ease var(--rd,0s)}
+.cover-art .is-under .cv-fade{opacity:0;transition:opacity .9s ease var(--sd,0s)}
+.cover-art .is-low .cv-fade{opacity:0;transition:none}
+
+/* Ripple ring where Nessy went down */
+.cover-art .cv-ring.is-on .cv-rs{animation:cv-ring 2.6s cubic-bezier(.25,.6,.35,1) both}
+.cover-art .cv-ring.is-on .cv-rs + .cv-rs{animation-delay:.45s}
+@keyframes cv-ring{0%{opacity:0;transform:scale(.3)}18%{opacity:.95}100%{opacity:0;transform:scale(1.7)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cover-art .cv-sink,.cover-art .is-under .cv-sink,.cover-art .is-low .cv-sink{transform:none;transition:none}
+  .cover-art .cv-fade,.cover-art .is-under .cv-fade,.cover-art .is-low .cv-fade{opacity:1;transition:none}
+  .cover-art .cv-np{transition:opacity .45s ease}
+  .cover-art .is-under .cv-np{opacity:0}
+  .cover-art .is-low .cv-np{opacity:0;transition:none}
+  .cover-art .cv-ring{display:none}
+}

@@ -1,0 +1,15 @@
+---
+import { AREAS } from '../lib/site.js';
+import { tile } from '../lib/art.js';
+---
+<div class="minis">
+  {AREAS.map((a) => (
+    <a class="mini" href={`/research/#${a.id}`}>
+      <Fragment set:html={tile(a.art)} />
+      <span>
+        <h3 class="bt">{a.name}</h3>
+        <p>{a.line}</p>
+      </span>
+    </a>
+  ))}
+</div>

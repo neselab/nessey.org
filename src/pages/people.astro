@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const people = (await getCollection('people')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
+const rendered = await Promise.all(people.map(async (p) => ({ p, Bio: (await render(p)).Content })));
+---
+<Base title="People" description="The people of the Nessy lab.">
+  <div class="wrap page">
+    <h1 class="bt big">People</h1>
+    <div class="people">
+      {rendered.map(({ p, Bio }) => (
+        <div class="person">
+          <h2 class="bt">{p.data.link ? <a href={p.data.link}>{p.data.name}</a> : p.data.name}</h2>
+          <span class="lab">{p.data.role}</span>
+          <div class="bio"><Bio /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

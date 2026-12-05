@@ -1,0 +1,76 @@
+/* Owned by the footer lane. The logo mark and the footer water. */
+
+/* ---------- footer layers ---------- */
+.foot{overflow:hidden;isolation:isolate}
+.foot .fw-l{position:absolute;left:0;top:0;pointer-events:none}
+.foot .fw-grain{mix-blend-mode:multiply}
+.fw-peek .fw-pk{opacity:0;transform:translateY(120px)}
+.fw-peek .fw-pr{opacity:0}
+.fw-rings ellipse{fill:none;stroke:#F6F0E2;stroke-linecap:round}
+
+/* Timing offsets: the front hump leads, the tail follows. */
+.fw-p1{--d:0s}.fw-p2{--d:.9s}.fw-p3{--d:1.8s}
+
+@media (prefers-reduced-motion: no-preference){
+  /* ---------- logo mark: rises out of the water on load ---------- */
+  .mark .mk-rise{animation:mk-rise .5s cubic-bezier(.25,.6,.3,1) both}
+  .mark .mk-tail{animation-delay:.05s}
+  .mark .mk-h2{animation-delay:.2s}
+  .mark .mk-h1{animation-delay:.35s}
+  .mark .mk-head{animation:mk-head .65s cubic-bezier(.25,.6,.3,1) .5s both}
+  .mark .mk-rip{transform-box:fill-box;transform-origin:center;animation:mk-rip .55s cubic-bezier(.3,.6,.3,1) both}
+
+  /* one soft wave along the humps on hover or focus (class set by the script) */
+  .mark.mk-wave :is(.mk-h1,.mk-h2,.mk-tail) .mk-b{animation:mk-wave 1s ease-in-out both}
+  .mark.mk-wave .mk-h2 .mk-b{animation-delay:.16s}
+  .mark.mk-wave .mk-tail .mk-b{animation-delay:.32s}
+
+  /* ---------- footer: streaks and ripple lines drift ---------- */
+  .foot .fw-streaks{will-change:transform;animation:fw-drift 23s ease-in-out infinite alternate}
+  .foot .fw-lines{will-change:transform,opacity;animation:fw-lines 13s ease-in-out -4s infinite alternate}
+  .foot .fw-nessy{will-change:transform}
+
+  /* the humps swim along, dip once mid-way, dive, and come up again further back */
+  .fw-swim{animation:fw-swim 48s linear infinite both}
+  .fw-dip{animation:fw-dip 48s ease-in-out var(--d) infinite both}
+  .fw-sh,.fw-wk{animation:fw-shade 48s ease-in-out var(--d) infinite both}
+  .fw-bob{animation:fw-bob 6s ease-in-out infinite}
+  .fw-p2 .fw-bob{animation-delay:-1.4s}
+  .fw-p3 .fw-bob{animation-delay:-2.8s}
+
+  /* the head peeks up now and then (class set by the script) */
+  .fw-peek.is-up .fw-pk{animation:fw-peek 9s ease-in-out both}
+  .fw-peek.is-up .fw-pr{transform-box:fill-box;transform-origin:center;animation:fw-pr 9s ease-in-out both}
+
+  /* click rings */
+  .fw-ring{transform:scale(.15);opacity:0;animation:fw-ring 1.9s cubic-bezier(.2,.6,.35,1) both}
+  .fw-ring + .fw-ring{animation-delay:.32s}
+
+  /* pause every footer loop while it is off screen or the tab is hidden */
+  .foot.fw-paused .fw-l,.foot.fw-paused .fw-l *{animation-play-state:paused}
+}
+
+@keyframes mk-rise{from{transform:translateY(34px);opacity:.15}to{transform:none;opacity:1}}
+@keyframes mk-head{from{transform:translateY(72px);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes mk-rip{from{transform:scaleX(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes mk-wave{0%,100%{transform:none}45%{transform:translateY(9px)}}
+
+@keyframes fw-drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes fw-lines{from{transform:translate(10px,0);opacity:.72}to{transform:translate(-10px,1px);opacity:1}}
+@keyframes fw-swim{0%{transform:none}71.5%,72%{transform:translateX(105px)}78%{transform:translateX(-28px)}100%{transform:none}}
+@keyframes fw-dip{
+  0%,28%{transform:none}33%{transform:translateY(10px)}38%,62%{transform:none}
+  68%,79%{transform:translateY(36px)}85%,100%{transform:none}
+}
+@keyframes fw-shade{0%,62%{opacity:1}67%,80%{opacity:0}85%,100%{opacity:1}}
+@keyframes fw-bob{0%,100%{transform:none}50%{transform:translateY(1.6px)}}
+@keyframes fw-peek{
+  0%{transform:translateY(120px);opacity:0}10%{opacity:1}
+  30%{transform:translateY(74px)}45%{transform:translateY(72px)}60%{transform:translateY(75px)}
+  70%{transform:translateY(74px)}92%{opacity:1}100%{transform:translateY(120px);opacity:0}
+}
+@keyframes fw-pr{0%{transform:scaleX(.5);opacity:0}30%{transform:none;opacity:.9}70%{transform:scaleX(1.08);opacity:.8}100%{transform:scaleX(1.3);opacity:0}}
+@keyframes fw-ring{0%{transform:scale(.15);opacity:0}12%{opacity:.95}100%{transform:none;opacity:0}}
+
+/* Keep footer text readable where the drifting streaks pass behind it. */
+.foot .in b,.foot .in ul a{text-shadow:0 0 3px #2552B8,0 0 8px #2552B8,0 0 14px #2552B8}

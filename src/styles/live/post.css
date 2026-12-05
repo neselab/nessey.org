@@ -1,0 +1,64 @@
+/* Owned by the post lane. */
+
+/* Reading progress: waterline under the header, silhouette swims along it. */
+.wl{position:fixed;top:0;left:0;right:0;height:28px;z-index:30;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,.94) 0 62%,rgba(255,255,255,0));
+  opacity:0;transition:opacity .9s ease;will-change:transform}
+.wl.is-on{opacity:1}
+.wl svg{display:block}
+.wl-base,.wl-read{position:absolute;left:0;right:0;top:15px;height:12px;overflow:hidden}
+.wl-base{width:100%}
+.wl-read-in,.wl-read-in svg{width:100%;height:12px}
+.wl-read{transform:translateX(-100%);will-change:transform}
+.wl-read-in{transform:translateX(100%);will-change:transform}
+.wl-swim{position:absolute;left:0;top:4px;width:41px;height:18px;will-change:transform}
+.wl-bob{width:100%;height:100%;transform-origin:50% 100%;will-change:transform}
+.wl-bob svg{width:100%;height:100%;overflow:visible}
+
+/* Drop cap: post.js wraps the first letter so it can paint in. */
+.post article[data-cap="wait"] .prose > p:first-of-type::first-letter{color:transparent}
+.prose[data-cap] > p:first-of-type::first-letter{font:inherit;float:none;padding:0;color:inherit}
+.prose .dropcap{font:700 clamp(58px,5vw,72px)/.8 var(--display);float:left;padding:6px 9px 0 0;color:var(--red);
+  animation:cap-in 1.3s cubic-bezier(.3,.6,.2,1) .2s both}
+@keyframes cap-in{
+  from{opacity:0;transform:translateY(3px);clip-path:polygon(-20% -20%,-20% -20%,-40% 120%,-40% 120%)}
+  40%{opacity:1}
+  to{opacity:1;transform:none;clip-path:polygon(-20% -20%,140% -20%,120% 120%,-40% 120%)}
+}
+
+/* Links: a yellow painted wash sweeps in under the word. */
+.prose a{position:relative;z-index:0}
+.prose a::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-.06em;height:.58em;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 5C22 2 58 3 98 4L99 9C64 11 30 10 1 11Z' fill='%23F5C63F' fill-opacity='.62'/%3E%3Cpath d='M4 6C30 4 66 5 96 6L97 8C66 9 34 9 3 9Z' fill='%23F5C63F' fill-opacity='.7'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.3,.6,.2,1)}
+.prose a:hover::after,.prose a:focus-visible::after{transform:scaleX(1)}
+.prose a[data-wrap]::after{display:none}
+.prose a[data-wrap]:hover,.prose a[data-wrap]:focus-visible{background:rgba(245,198,63,.5)}
+
+/* Section headings: a small hump mark surfaces beside them, once. */
+.prose h2 .hm{display:inline-block;width:1.3em;height:.4em;margin-left:.35em;vertical-align:.02em;pointer-events:none}
+.prose h2 .hm svg{width:100%;height:100%}
+.prose h2 .hm-g{transform:translateY(12px);opacity:0;transition:transform 1.6s cubic-bezier(.3,.6,.2,1),opacity 1.1s ease}
+.prose h2 .hm-r{transform:translateX(-8px);opacity:0;transition:transform 1.8s ease,opacity 1.4s ease .3s}
+.prose h2.is-up .hm-g{transform:none;opacity:1}
+.prose h2.is-up .hm-r{transform:none;opacity:1}
+
+/* More notes rail: sticky on desktop, soft row hover. */
+@media (min-width:1001px){
+  .post .rail{position:sticky;top:84px;align-self:start}
+}
+.rail .row{position:relative;z-index:0}
+.rail .row::before{content:"";position:absolute;top:3px;bottom:3px;left:-10px;right:-10px;z-index:-1;pointer-events:none;
+  background:rgba(245,198,63,.26);opacity:0;transform:scaleX(.97);transition:opacity .5s ease,transform .6s cubic-bezier(.3,.6,.2,1)}
+.rail .row h3,.rail .row h4{transition:transform .5s cubic-bezier(.3,.6,.2,1)}
+.rail .row:hover::before,.rail .row:focus-visible::before{opacity:1;transform:none}
+.rail .row:hover h3,.rail .row:hover h4,.rail .row:focus-visible h3,.rail .row:focus-visible h4{transform:translateX(4px)}
+
+@media (prefers-reduced-motion:reduce){
+  .wl,.wl-read,.wl-read-in,.prose a::after,.rail .row::before,.rail .row h3,.rail .row h4,.prose h2 .hm-g,.prose h2 .hm-r{transition:none}
+  .wl{opacity:1}
+  .post article[data-cap="wait"] .prose > p:first-of-type::first-letter{color:var(--red)}
+  .prose .dropcap{animation:none}
+  .prose h2 .hm-g,.prose h2 .hm-r{transform:none;opacity:1}
+  .rail .row:hover h3,.rail .row:hover h4,.rail .row:focus-visible h3,.rail .row:focus-visible h4{transform:none}
+}

@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostRows from '../../components/PostRows.astro';
+import Waterline from '../../components/reading/Waterline.astro';
+import HumpMark from '../../components/reading/HumpMark.astro';
+import { TOPICS, fullDate, readTime, sortPosts } from '../../lib/site.js';
+import { issuePages, pageAt, folio } from '../../lib/issue.js';
+
+export async function getStaticPaths() {
+  const posts = sortPosts(await getCollection('writing', (p) => !p.data.draft));
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, others: posts.filter((p) => p.id !== post.id).slice(0, 6) },
+  }));
+}
+
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const two = (n) => String(n).padStart(2, '0');
+const turnTo = pageAt(await issuePages(), `/writing/${post.id}/`).next;
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <Waterline />
+  <HumpMark />
+  <div class="wrap post">
+    <div class="meta lab">
+      {post.data.note && <b>Field note {two(post.data.note)}</b>}
+      <span>{fullDate(post.data.date)}</span>
+      <span>{readTime(post.body)} min read</span>
+      <span>{TOPICS[post.data.topic].name}</span>
+      <span>{post.data.authors.join(', ')}</span>
+    </div>
+    <article>
+      <script is:inline data-astro-rerun>(function(a){if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches)return;a.dataset.cap='wait';setTimeout(function(){if(a.dataset.cap==='wait')delete a.dataset.cap},2500)})(document.currentScript&&document.currentScript.parentElement)</script>
+      <h1 class="bt">{post.data.title}</h1>
+      <p class="stand">{post.data.summary}</p>
+      <div class="prose"><Content /></div>
+      {turnTo && (
+        <a class="turnto" href={turnTo.href} style={`--pc:${turnTo.color}`}>
+          <span class="lab">Turn to page {folio(turnTo.n)}</span>
+          <span class="bt">{turnTo.title}</span>
+          <span class="tt-arr" aria-hidden="true">→</span>
+        </a>
+      )}
+    </article>
+    {others.length > 0 && (
+      <aside class="rail">
+        <div class="sec-head"><h2 class="bt">More notes</h2></div>
+        <PostRows posts={others} compact />
+      </aside>
+    )}
+  </div>
+</Base>
